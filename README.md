@@ -1,8 +1,15 @@
 # linux-supply-chain-guard
 
-Version 0.6.4 adds bounded SANSAR artifact review and raises the supported Node.js
-security floors to 22.23.5, 24.22.3 and 26.13.1. Findings are review leads,
-not proof of compromise. See [SANSAR coverage and limits](docs/sansar.md).
+## Node.js runtime safety
+
+Use Node.js 22.23.5+, 24.22.3+, or 26.15.1+ within those supported major versions.
+Before scanning, the tool refuses Node.js 26 releases below 26.15.1 and
+prerelease builds of Node.js 26 and 27. Check with `node --version`.
+If the scan is refused, update Node.js and run it again. Updating the
+scanner alone cannot fix the [JSON parser vulnerability](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability).
+
+Version 0.6.4 added bounded SANSAR artifact review.
+See [SANSAR coverage and limits](docs/sansar.md).
 
 Version 0.6.3 adds a read-only check for CVE-2026-98432. It compares the
 running kernel with the first fixed stable release on the 7.2, 5.15, and

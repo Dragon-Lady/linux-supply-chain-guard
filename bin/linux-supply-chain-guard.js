@@ -1,6 +1,13 @@
 #!/usr/bin/env node
 "use strict";
 
+try {
+  require("../src/runtime").assertSafeRuntime();
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
+
 const fs = require("fs");
 const path = require("path");
 const { scanHost } = require("../src/checker");
